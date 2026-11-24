@@ -5,7 +5,7 @@
 
 Name: glib2
 Version: 2.56.4
-Release: 167%{?dist}
+Release: 167.1%{?dist}
 Summary: A library of handy utility functions
 
 License: LGPLv2+
@@ -149,6 +149,12 @@ Patch30: gdatetime-test.patch
 
 # https://gitlab.gnome.org/GNOME/glib/-/merge_requests/4470
 Patch31: RHEL-114086.patch
+# CVE-2026-58014 — upstream backport
+Patch32: glib2-2.56.4-CVE-2026-58014.patch
+# CVE-2025-13601 — upstream backport
+Patch33: glib2-2.56.4-CVE-2025-13601.patch
+# CVE-2026-58016 — upstream backport
+Patch34: glib2-2.56.4-CVE-2026-58016.patch
 
 %description
 GLib is the low-level core library that forms the basis for projects
@@ -347,6 +353,11 @@ glib-compile-schemas %{_datadir}/glib-2.0/schemas &> /dev/null || :
 %{_datadir}/installed-tests
 
 %changelog
+* Thu Sep 03 2026 Jason Rodriguez <jrodriguez@ciq.com> - 2.56.4-167.1
+- Fix CVE-2026-58014
+- Fix CVE-2025-13601
+- Fix CVE-2026-58016
+
 * Wed Sep 17 2025 RHEL Packaging Agent <jotnar@redhat.com> - 2.56.4-167
 - gdbusconnection: Prevent sending a serial of zero on overflow
 - Resolves: RHEL-114086
