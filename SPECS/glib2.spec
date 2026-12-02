@@ -5,7 +5,7 @@
 
 Name: glib2
 Version: 2.56.4
-Release: 167.1%{?dist}
+Release: 167.2%{?dist}
 Summary: A library of handy utility functions
 
 License: LGPLv2+
@@ -155,6 +155,8 @@ Patch32: glib2-2.56.4-CVE-2026-58014.patch
 Patch33: glib2-2.56.4-CVE-2025-13601.patch
 # CVE-2026-58016 — upstream backport
 Patch34: glib2-2.56.4-CVE-2026-58016.patch
+# CVE-2026-16118
+Patch35: glib2-2.56.4-CVE-2026-16118.patch
 
 %description
 GLib is the low-level core library that forms the basis for projects
@@ -353,6 +355,9 @@ glib-compile-schemas %{_datadir}/glib-2.0/schemas &> /dev/null || :
 %{_datadir}/installed-tests
 
 %changelog
+* Tue Nov 17 2026 pmp <packager@ciq.com> - 2.56.4-167.2
+- Fix CVE-2026-16118
+
 * Thu Sep 03 2026 Jason Rodriguez <jrodriguez@ciq.com> - 2.56.4-167.1
 - Fix CVE-2026-58014
 - Fix CVE-2025-13601
