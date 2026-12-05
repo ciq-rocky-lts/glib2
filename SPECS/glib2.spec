@@ -1,11 +1,19 @@
 Name: glib2
 Version: 2.68.4
-Release: 18%{?dist}
+Release: 18.1%{?dist}
 Summary: A library of handy utility functions
 
 License: LGPLv2+
 URL: http://www.gtk.org
 Source0: http://download.gnome.org/sources/glib/2.68/glib-%{version}.tar.xz
+# CVE-2025-13601
+Patch1: glib2-2.68.4-CVE-2025-13601.patch
+# CVE-2026-58014
+Patch2: glib2-2.68.4-CVE-2026-58014.patch
+# CVE-2026-58016
+Patch3: glib2-2.68.4-CVE-2026-58016.patch
+# CVE-2026-16118
+Patch4: glib2-2.68.4-CVE-2026-16118.patch
 
 # Required for RHEL core crypto components policy. Good for Fedora too.
 # https://bugzilla.redhat.com/show_bug.cgi?id=1630260
@@ -289,6 +297,12 @@ glib-compile-schemas %{_datadir}/glib-2.0/schemas &> /dev/null || :
 %{_datadir}/installed-tests
 
 %changelog
+* Mon Nov 16 2026 pmp <packager@ciq.com> - 2.68.4-18.1
+- Fix CVE-2025-13601
+- Fix CVE-2026-58014
+- Fix CVE-2026-58016
+- Fix CVE-2026-16118
+
 * Wed Sep 17 2025 RHEL Packaging Agent <jotnar@redhat.com> - 2.68.4-18
 - gdbusconnection: Prevent sending a serial of zero on overflow
 - Resolves: RHEL-114059
