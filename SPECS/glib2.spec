@@ -2,7 +2,7 @@
 
 Name: glib2
 Version: 2.56.1
-Release: 9.2%{?dist}
+Release: 9.3%{?dist}
 Summary: A library of handy utility functions
 
 License: LGPLv2+
@@ -60,6 +60,10 @@ Patch53: glib2-2.56.1-CVE-2024-52533.patch
 Patch54: glib2-2.56.1-CVE-2025-13601.patch
 # CVE-2026-58014 — upstream backport
 Patch55: glib2-2.56.1-CVE-2026-58014.patch
+# CVE-2026-16118
+Patch56: glib2-2.56.1-CVE-2026-16118.patch
+# CVE-2026-58016 — upstream backport
+Patch57: glib2-2.56.1-CVE-2026-58016.patch
 
 # for GIO content-type support
 Requires: shared-mime-info
@@ -252,6 +256,10 @@ gio-querymodules-%{__isa_bits} %{_libdir}/gio/modules
 %{_datadir}/installed-tests
 
 %changelog
+* Mon Nov 16 2026 pmp <packager@ciq.com> - 2.56.1-9.3
+- Fix CVE-2026-16118
+- Fix CVE-2026-58016
+
 * Fri Sep 04 2026 Jason Rodriguez <jrodriguez@ciq.com> - 2.56.1-9.2
 - Fix CVE-2026-58014
 
